@@ -11,6 +11,12 @@ A number of pre-built 64-bit DLLs are supplied for Windows - these include:
 * LAPACK
 * GNU Scientific Library (GSL)
 
+There are also static libraries, for release and debug builds, of:
+
+* libjpeg-turbo 3.2.2
+* libpng 1.6.59
+* zlib 1.4
+
 Run CMake as follows::
 
   mkdir build
@@ -55,6 +61,17 @@ Run CMake as follows::
 
 At present no build is needed. The CMake script merely checks for pre-requisites such as BLAS and LAPACK libraries.
 
+
+How libjpeg-turbo, libpng and zlib were built on Win64
+------------------------------------------------------
+The sources are the release archives of `libjpeg-turbo <https://github.com/libjpeg-turbo/libjpeg-turbo>`_ and `zlib <https://github.com/madler/zlib>`_, and the tag ``v1.6.59`` of `libpng <https://github.com/pnggroup/libpng>`_.
+They were built with CMake and Visual Studio, as static libraries that use the DLL version of the C runtime (``/MD`` and ``/MDd``), with these options:
+
+* zlib: ``-DZLIB_BUILD_SHARED=OFF``. The libraries ``libzs.lib`` and ``libzsd.lib`` were renamed to ``zlib.lib`` and ``zlibd.lib``.
+* libjpeg-turbo: ``-DENABLE_SHARED=OFF -DWITH_TURBOJPEG=OFF -DWITH_SIMD=OFF``. The SIMD code needs NASM. The debug library was renamed to ``jpeg-staticd.lib``.
+* libpng: ``-DPNG_SHARED=OFF -DPNG_TOOLS=OFF``, with the zlib above.
+
+The debug libraries were built with ``-DCMAKE_C_FLAGS_DEBUG="/MDd /Od /Ob0"``, so that they do not refer to debug databases.
 
 How Reference LAPACK was built on Win64
 ---------------------------------------

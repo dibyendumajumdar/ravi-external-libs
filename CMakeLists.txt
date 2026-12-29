@@ -10,6 +10,9 @@ if (WIN32)
         DESTINATION include/openssl)
   install(DIRECTORY include/win64/libuv/
         DESTINATION include/libuv)
+  # libjpeg-turbo, libpng and zlib; here CMake finds them without further settings
+  install(DIRECTORY include/win64/image/
+        DESTINATION include)
   install(DIRECTORY bin/win64/
         DESTINATION bin)
   install(DIRECTORY lib/win64/
